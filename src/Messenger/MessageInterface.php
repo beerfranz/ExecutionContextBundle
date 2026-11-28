@@ -6,7 +6,7 @@ use Symfony\Component\Uid\Uuid;
 
 interface MessageInterface
 {
-	public function getEventId(): ?string;
+	public function getMessageId(): ?string;
 	public function getCorrelationId(): ?string;
 	public function getCausationId(): ?string;
 	public function getUserId(): ?string;

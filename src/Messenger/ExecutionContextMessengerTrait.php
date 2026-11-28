@@ -22,12 +22,12 @@ trait ExecutionContextMessengerTrait
         return $this;
     }
 
-    public function newMessage(?string $messageClass = null, ?string $eventId = null): MessageInterface
+    public function newMessage(?string $messageClass = null, ?string $messageId = null): MessageInterface
     {
         if ($messageClass)
-            $message = new $messageClass($eventId);
+            $message = new $messageClass($messageId);
         else
-            $message = new Message($eventId);
+            $message = new Message($messageId);
 
         if (!$message instanceof MessageInterface) {
         	throw new \InvalidArgumentException('Only message implementing Beerfranz\ExecutionContext\Messenger\MessageInterface can be generated.');
