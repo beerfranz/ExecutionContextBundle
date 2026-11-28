@@ -127,7 +127,7 @@ The `ExecutionContext` class have specific methods:
 ### Messenger context
 
 For this context, messages should implement `Beerfranz\ExecutionContext\Messenger\MessageInterface` to add this informations:
-- `getEventId(): ?string`: uniq ID of the message.
+- `getMessageId(): ?string`: uniq ID of the message.
 - `getCorrelationId(): ?string`: ID of the root message parent in case of chaining messages.
 - `getCausationId(): ?string`: ID of the parent message in case of chaining messages.
 - `getProducerId(): ?string`: ID of the producer of the message.
@@ -137,14 +137,14 @@ For this context, messages should implement `Beerfranz\ExecutionContext\Messenge
 
 Use this helper to generate a message, based on the current context:
 ```
-$message = $this->executionContext->newMessage(MyMessage::class [, eventId]);
+$message = $this->executionContext->newMessage(MyMessage::class [, messageId]);
 ```
-Don't set `eventId`, let the code generate one for you. It's only for easier testing.
+Don't set `messageId`, let the code generate one for you. It's only for easier testing.
 
 The `ExecutionContext` class have specific methods:
 - `getCurrentMessage(): ?MessageInterface`: the message the produce the current code iteration.
 - `setCurrentMessage(?MessageInterface $currentMessage): self`: Setter of the current message.
-- `newMessage(?string $messageClass = null, ?string $eventId = null): MessageInterface`: helper to generate a new message that will have references of the current message. Never set parameter `$eventId`, except for testing usage.
+- `newMessage(?string $messageClass = null, ?string $messageId = null): MessageInterface`: helper to generate a new message that will have references of the current message. Never set parameter `$messageId`, except for testing usage.
 - `initFromEvent(WorkerMessageReceivedEvent $event): void`: Used by the message event subscriber.
 
 

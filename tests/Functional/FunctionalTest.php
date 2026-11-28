@@ -361,8 +361,8 @@ class FunctionalTest extends ApiTestCase
         }
         $this->assertEquals($expectedActor, $auditBackupMessage->getUserId());
         $this->assertEquals($tenant->getTenantIdentifier(), $auditBackupMessage->getTenantId());
-        $this->assertEquals($auditMessage->getEventId(), $auditBackupMessage->getCausationId());
-        $this->assertEquals($auditMessage->getEventId(), $auditBackupMessage->getCorrelationId());
+        $this->assertEquals($auditMessage->getMessageId(), $auditBackupMessage->getCausationId());
+        $this->assertEquals($auditMessage->getMessageId(), $auditBackupMessage->getCorrelationId());
     }
 
 }

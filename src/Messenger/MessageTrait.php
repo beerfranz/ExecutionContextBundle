@@ -9,7 +9,7 @@ trait MessageTrait
 {
 
 	// Uniq ID of the message
-	protected ?string $eventId = null;
+	protected ?string $messageId = null;
 
 	// Message timestamp
 	protected ?string $timestamp = null;
@@ -40,20 +40,20 @@ trait MessageTrait
 	protected int $payloadVersion = 1;
 	protected array $payload = [];
 
-	public function __construct(?string $eventId = null) {
-		if ($eventId === null)
-			$eventId = Uuid::v7()->toString();
-	    $this->eventId = $eventId;
+	public function __construct(?string $messageId = null) {
+		if ($messageId === null)
+			$messageId = Uuid::v7()->toString();
+	    $this->messageId = $messageId;
 	    $this->timestamp = new \DateTimeImmutable()->format('c');
 	    $this->version = 1;
-	    $this->correlationId = $eventId;
+	    $this->correlationId = $messageId;
 	    $this->causationId = null;
   	}
 
 	public function setParent(MessageInterface $parent)
   	{
 	    $this->correlationId = $parent->getCorrelationId();
-	    $this->causationId = $parent->getEventId();
+	    $this->causationId = $parent->getMessageId();
 	    $this->userId = $parent->getUserId();
 	    $this->tenantId = $parent->getTenantId();
   	}
@@ -80,9 +80,9 @@ trait MessageTrait
 		return $this;
 	}
 
-	public function getEventId(): ?string
+	public function getMessageId(): ?string
 	{
-		return $this->eventId;
+		return $this->messageId;
 	}
 
 	public function getCorrelationId(): ?string

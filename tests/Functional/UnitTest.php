@@ -76,13 +76,13 @@ class UnitTest extends KernelTestCase
 
         $childMessage = new Message();
         $childMessage->setParent($message);
-        $this->assertEquals($message->getEventId(), $childMessage->getCorrelationId());
-        $this->assertEquals($message->getEventId(), $childMessage->getCausationId());
+        $this->assertEquals($message->getMessageId(), $childMessage->getCorrelationId());
+        $this->assertEquals($message->getMessageId(), $childMessage->getCausationId());
 
         $subChildMessage = new Message();
         $subChildMessage->setParent($childMessage);
-        $this->assertEquals($message->getEventId(), $subChildMessage->getCorrelationId());
-        $this->assertEquals($childMessage->getEventId(), $subChildMessage->getCausationId());
+        $this->assertEquals($message->getMessageId(), $subChildMessage->getCorrelationId());
+        $this->assertEquals($childMessage->getMessageId(), $subChildMessage->getCausationId());
 
     }
 
