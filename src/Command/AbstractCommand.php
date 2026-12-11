@@ -24,7 +24,7 @@ abstract class AbstractCommand extends Command
 	use CommandTrait;
 
 	public function __construct(
-		protected readonly ExecutionContext $executionContext,
+		protected ExecutionContext $executionContext,
 	) {
 		parent::__construct();
 	}

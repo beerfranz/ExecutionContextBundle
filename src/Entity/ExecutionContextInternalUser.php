@@ -19,4 +19,8 @@ final class ExecutionContextInternalUser implements UserInterface
 	{
 		return [];
 	}
+
+	public function eraseCredentials(): void
+    {
+    }
 }

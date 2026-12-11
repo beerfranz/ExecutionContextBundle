@@ -76,9 +76,9 @@ class ExecutionContext implements ResetInterface
     public function reset(): void
     {
         $this->context = self::HTTP;
-        $this->user = null;
+        $this->user = $this->resolveUserId(null, 'default');
         $this->setDryRun(false)
-            ->setTenantId(null)
+            ->setTenantId($this->getFallbackIdentifier('default'))
         ;
         $this->messengerReset();
         $this->logger->debug('Execution context reset');
